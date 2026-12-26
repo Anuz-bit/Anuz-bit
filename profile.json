@@ -1,0 +1,44 @@
+{
+  "username": "Anuz-bit",
+  "name": "Anuj Wankhede",
+  "projects": [
+    {
+      "repo": "Anuz-bit/Combinatix",
+      "name": "Combinatix",
+      "category": "C++ library",
+      "description": "Header-only C++20 library for exact factorials and combinatorics, including arbitrary-precision results and checked integer APIs.",
+      "stack": "C++20 · CMake",
+      "notes": "Explore the single-header API, overflow-aware operations and test suite."
+    },
+    {
+      "repo": "Anuz-bit/Clause-Sense",
+      "name": "ClauseSense",
+      "category": "AI systems",
+      "description": "Layout-aware contract analysis system combining document structure, vector retrieval and graph-based reasoning.",
+      "stack": "Python · FastAPI · Qdrant · Neo4j · React",
+      "notes": "Explore structured document parsing, graph/vector persistence and clause analysis."
+    },
+    {
+      "repo": "Anuz-bit/CREDIX",
+      "name": "CREDIX",
+      "category": "Applied ML",
+      "description": "Pre-delinquency credit-risk prototype using ensemble models and explainability to support early intervention.",
+      "stack": "Python · XGBoost · LightGBM · MLflow",
+      "notes": "Includes a risk-scoring workflow and dashboard; the repository documents the hackathon prototype."
+    },
+    {
+      "repo": "Anuz-bit/Invoice_IQ",
+      "name": "InvoiceIQ",
+      "category": "Backend automation",
+      "description": "LLM-powered invoice extraction pipeline with structured validation, duplicate detection and API integration.",
+      "stack": "Python · FastAPI · Pydantic · SQLite",
+      "notes": "Explore parsing, validation, duplicate handling, storage and API integration."
+    }
+  ],
+  "contribution_notes": {
+    "sharkdp/bat#4344": "Added YAML/YML fenced-code highlighting and regression fixtures.",
+    "harshacreate/AuthMatrix-Veritas#5": "Improved documentation navigation for evaluation and CLI reports."
+  },
+  "max_merged": 5,
+  "max_open": 4
+}

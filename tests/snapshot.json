@@ -1,0 +1,14 @@
+{
+  "merged": [
+    {"repo":"sharkdp/bat","number":4344,"title":"Highlight YAML fenced code blocks in Markdown","date":"2026-12-26T07:47:29Z","draft":false}
+  ],
+  "open": [
+    {"repo":"harshacreate/AuthMatrix-Veritas","number":5,"title":"docs: link evaluation guide and CLI report from docs index","date":"2026-12-07T05:28:05Z","draft":false}
+  ],
+  "projects": {
+    "Anuz-bit/Combinatix":{"available":true,"archived":false,"pushed_at":"2026-07-27T12:08:40Z","stars":0,"language":"C++"},
+    "Anuz-bit/Clause-Sense":{"available":true,"archived":false,"pushed_at":"2026-10-31T06:51:30Z","stars":0,"language":"Python"},
+    "Anuz-bit/CREDIX":{"available":true,"archived":false,"pushed_at":"2026-02-25T19:09:30Z","stars":0,"language":"Python"},
+    "Anuz-bit/Invoice_IQ":{"available":true,"archived":false,"pushed_at":"2026-04-22T18:57:19Z","stars":0,"language":null}
+  }
+}

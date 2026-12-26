@@ -1,98 +1,88 @@
-<div align="center">
-
-<img src=".github/assets/banner.svg" width="100%" alt="Anuj Wankhede — Agentic AI Developer"/>
-
-<br/>
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=14&duration=3000&pause=1000&color=D96C2F&center=true&vCenter=true&random=false&width=580&lines=Agentic+AI+Developer;RAG+pipelines+%C2%B7+MCP+orchestration+%C2%B7+Graph+DBs;Building+AI+that+earns+trust+%E2%80%94+not+just+accuracy;Open+to+Agentic+AI+%2F+ML+%2F+SWE+Internships)](https://git.io/typing-svg)
-
-<br/>
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-D96C2F?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/anuj-wankhede)&nbsp;
-[![LeetCode](https://img.shields.io/badge/LeetCode-D96C2F?style=flat-square&logo=leetcode&logoColor=white)](https://leetcode.com/u/Anuj1305)&nbsp;
-[![Gmail](https://img.shields.io/badge/Gmail-D96C2F?style=flat-square&logo=gmail&logoColor=white)](mailto:anujwankhede1312@gmail.com)&nbsp;
-[![GitHub](https://img.shields.io/badge/GitHub-1C1410?style=flat-square&logo=github&logoColor=white)](https://github.com/Anuz-bit)
-
-![Profile Views](https://komarev.com/ghpvc/?username=Anuz-bit&style=flat-square&color=D96C2F&label=profile+views)
-
-</div>
-
----
-
-## About
-
-I'm a 3nd-year B.Tech IT student at VIT Pune, currently interning as an **Agentic AI Developer** at Shivrai Technologies — building production-grade RAG pipelines, multi-agent orchestration, and MCP-based tool integrations for real clients.
-
-This year I shipped a **hybrid Qdrant + Neo4j customer support agent** (dense vector + graph-based semantic search, replacing a pure ChromaDB setup) and a **modular agricultural advisory system** where independent MCP tools are orchestrated by a central agent that synthesizes one response per farmer profile. Both are live.
-
-My background spans explainable ML for credit risk (patent filed), IoT field systems deployed for a Maharashtra state utility, and two published research papers. C++ for competitive programming, Python for everything that matters.
-
-> *"A model that isn't trusted, won't be used."*
-
-📍 Pune, Maharashtra &nbsp;·&nbsp; 🎓 VIT Pune, B.Tech IT, 2028 &nbsp;·&nbsp; 🎯 Open to Agentic AI · ML · SWE internships
-
----
-
-## 🔨 Currently Working On
-
-<!-- ACTIVITY:START -->
-> 🔨 **Currently hacking on:** [`Combinatix`](https://github.com/Anuz-bit/Combinatix)
-> 💬 Last commit: *""*
-> 🕐 Pushed: Jul 27, 2026 · 12:08 UTC
-<!-- ACTIVITY:END -->
-
----
-
-## Work
-
-| Role | Where | What |
-|:---|:---|:---|
-| **Agentic AI Developer Intern** | Shivrai Technologies · *May 2026 – Present* | Hybrid RAG (Qdrant + Neo4j), MCP orchestration, multi-agent advisory systems |
-| **Mobile App Developer** | GridSync × MSEDCL · *2025* | Flutter app — live transformer maintenance system for Maharashtra state utility |
-
----
-
-## Research & IP
-
-| | Title | Venue |
-|:---:|:---|:---|
-| `PATENT` | Accident Prevention Smart Glasses — *IP India · App No. 202521056651* | Intellectual Property India, 2025 |
-| `PAPER` | Smart Glasses for Driver Drowsiness Detection & Accident Prevention | AIDE-2025 · Hinweis Research |
-| `PAPER` | ExamShield: AI-Powered Cheating-Proof Online Examination Platform | IJCRT Journal, 2025 |
-
----
-
-## 📊 GitHub Analytics
-
-<div align="center">
-
-<img height="170em" src="https://github-readme-stats.vercel.app/api?username=Anuz-bit&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&title_color=D96C2F&icon_color=D96C2F&text_color=1C1410&bg_color=FDFAF6&ring_color=D96C2F"/>
-<img height="170em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Anuz-bit&layout=compact&langs_count=8&hide_border=true&title_color=D96C2F&text_color=1C1410&bg_color=FDFAF6"/>
-
-<br/>
-
-<img src="https://streak-stats.demolab.com?user=Anuz-bit&hide_border=true&background=FDFAF6&ring=D96C2F&fire=D96C2F&currStreakLabel=D96C2F&sideLabels=8C6F5A&stroke=D96C2F30" width="55%"/>
-
-</div>
-
-<br/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Anuz-bit&bg_color=FDFAF6&color=D96C2F&line=D96C2F&point=1C1410&area=true&area_color=D96C2F20&hide_border=true" width="100%"/>
-
----
-
-## 🐍 Contribution Graph
-
-<div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anuz-bit/Anuz-bit/output/github-snake-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Anuz-bit/Anuz-bit/output/github-snake.svg"/>
-  <img alt="contribution snake" src="https://raw.githubusercontent.com/Anuz-bit/Anuz-bit/output/github-snake.svg"/>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/editorial-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/editorial-light.svg">
+  <img alt="Anuj Wankhede — Software engineer, open source, C++, Python and AI systems. Open to remote engineering opportunities." src=".github/assets/editorial-light.svg" width="100%">
 </picture>
-</div>
 
----
+I build reliable software, contribute to open source, and work on retrieval and AI-assisted systems. I enjoy understanding how tools work, fixing edge cases, and writing regression tests.
 
-<div align="center">
-<img src=".github/assets/footer.svg" width="100%" alt="footer"/>
-</div>
+[LinkedIn](https://linkedin.com/in/anuj-wankhede) · [Email](mailto:anujwankhede1312@gmail.com) · [LeetCode](https://leetcode.com/u/Anuj1305)
+
+[Open source](#open-source) · [Selected projects](#selected-projects) · [Skills](#skills)
+
+## Open source
+
+Contributions to repositories outside my own account.
+
+<!-- OSS:START -->
+**Merged upstream**
+
+- [**sharkdp/bat#4344**](https://github.com/sharkdp/bat/pull/4344) — Highlight YAML fenced code blocks in Markdown\
+  `Merged` · 26 Dec 2026 · Added YAML/YML fenced-code highlighting and regression fixtures.
+
+**Open pull requests**
+
+- [**harshacreate/AuthMatrix-Veritas#5**](https://github.com/harshacreate/AuthMatrix-Veritas/pull/5) — docs: link evaluation guide and CLI report from docs index\
+  `Open` · Opened 7 Dec 2026 · Improved documentation navigation for evaluation and CLI reports.
+<!-- OSS:END -->
+
+[All authored public PRs](https://github.com/search?q=is%3Apr+author%3AAnuz-bit+is%3Apublic+-user%3AAnuz-bit&type=pullrequests)
+
+## Selected projects
+
+<!-- PROJECTS:START -->
+### [**Combinatix**](https://github.com/Anuz-bit/Combinatix)
+
+<sub>C++ library</sub>
+
+Header-only C++20 library for exact factorials and combinatorics, including arbitrary-precision results and checked integer APIs.
+
+`C++20 · CMake`
+
+### [**ClauseSense**](https://github.com/Anuz-bit/Clause-Sense)
+
+<sub>AI systems</sub>
+
+Layout-aware contract analysis system combining document structure, vector retrieval and graph-based reasoning.
+
+`Python · FastAPI · Qdrant · Neo4j · React`
+
+### [**CREDIX**](https://github.com/Anuz-bit/CREDIX)
+
+<sub>Applied ML</sub>
+
+Pre-delinquency credit-risk prototype using ensemble models and explainability to support early intervention.
+
+`Python · XGBoost · LightGBM · MLflow`
+
+### [**InvoiceIQ**](https://github.com/Anuz-bit/Invoice_IQ)
+
+<sub>Backend automation</sub>
+
+LLM-powered invoice extraction pipeline with structured validation, duplicate detection and API integration.
+
+`Python · FastAPI · Pydantic · SQLite`
+
+<details>
+<summary>Explore project notes &amp; repository activity</summary>
+
+- **Combinatix:** Explore the single-header API, overflow-aware operations and test suite.\
+  Last push: 27 Jul 2026 · Primary language: C++ · [Source](https://github.com/Anuz-bit/Combinatix)
+- **ClauseSense:** Explore structured document parsing, graph/vector persistence and clause analysis.\
+  Last push: 31 Oct 2026 · Primary language: Python · [Source](https://github.com/Anuz-bit/Clause-Sense)
+- **CREDIX:** Includes a risk-scoring workflow and dashboard; the repository documents the hackathon prototype.\
+  Last push: 25 Feb 2026 · Primary language: Python · [Source](https://github.com/Anuz-bit/CREDIX)
+- **InvoiceIQ:** Explore parsing, validation, duplicate handling, storage and API integration.\
+  Last push: 22 Apr 2026 · [Source](https://github.com/Anuz-bit/Invoice_IQ)
+
+</details>
+<!-- PROJECTS:END -->
+
+## Skills
+
+| Area | Tools and concepts |
+| :--- | :--- |
+| **Software engineering** | C++, Python, Java, SQL, data structures, OOP, Git |
+| **AI systems** | RAG, MCP, LangChain, LangGraph, semantic and graph retrieval |
+| **Backend & data** | FastAPI, Qdrant, Neo4j, Firebase, Pydantic |
+| **Testing & tooling** | Regression tests, CMake, GitHub Actions |
