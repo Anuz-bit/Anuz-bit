@@ -12,6 +12,8 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit, quote
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
+from xml.etree import ElementTree
+import design
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.github.com"
@@ -146,38 +148,94 @@ def contribution_line(pr, state, notes):
     title = md(pr["title"])
     label = "Merged" if state == "merged" else ("Draft" if pr.get("draft") else "Open")
     published = "" if state == "merged" else "Opened "
-    line = f"- [**{md(key)}**](https://github.com/{name}/pull/{number}) — {title}\\\n  `{label}` · {published}{date(pr['date'])}"
+    line = f"- [**{md(key)}**](https://github.com/{name}/pull/{number}) — {title} · `{label}` · {published}{date(pr['date'])}"
     if key in notes:
         line += " · " + md(notes[key])
     return line
 
 def oss_block(config, data):
-    parts = []
-    for state, heading in (("merged", "**Merged upstream**"), ("open", "**Open pull requests**")):
-        rows = [contribution_line(p, state, config.get("contribution_notes", {})) for p in data[state]]
-        if state == "merged" or rows:
-            parts.append(heading + "\n\n" + ("\n".join(rows) if rows else "No public merged upstream pull requests found."))
-    return "\n\n".join(parts)
+    cards, rows = [], []
+    for state in ("merged", "open"):
+        for pr in data[state]:
+            # contribution_line validates the number and repository as well as rendering accessible details.
+            rows.append(contribution_line(pr, state, config.get("contribution_notes", {})))
+            name = repo_name(pr["repo"])
+            label = "Merged" if state == "merged" else ("Draft" if pr.get("draft") else "Open")
+            text = f"{name}#{pr['number']} — {pr['title']} — {label}, {date(pr['date'])}"
+            cards.append(design.paired(design.pr_stem(pr), text, url=f"https://github.com/{name}/pull/{pr['number']}",mobile=True))
+    if not cards:
+        return "No public merged or open upstream pull requests found."
+    details = "<details>\n<summary>Contribution details (text)</summary>\n\n" + "\n".join(rows) + "\n\n</details>"
+    return "\n\n".join(cards + [details])
 
 def projects_block(config, data):
-    project_lines, notes = [], []
+    cards, notes = [], []
     for project in config["projects"]:
         name = repo_name(project["repo"])
         meta = data["projects"].get(name)
         if not meta or not meta.get("available"):
             continue
-        link = f"[**{md(project['name'])}**](https://github.com/{name})"
-        category = md(project["category"])
+        category = project["category"]
         if meta.get("archived"):
             category += " · Archived"
-        project_lines.append(f"### {link}\n\n<sub>{category}</sub>\n\n{md(project['description'])}\n\n`{project['stack']}`")
+        alt = f"{project['name']} — {category}: {project['description']} · {project['stack']}"
+        cards.append(design.paired(design.project_stem(project), alt, width="510", url=f"https://github.com/{name}"))
         last = "Last push: " + date(meta["pushed_at"]) if meta.get("pushed_at") else "Last push not available"
         language = " · Primary language: " + md(meta["language"]) if meta.get("language") else ""
-        notes.append(f"- **{md(project['name'])}:** {md(project['notes'])}\\\n  {last}{language} · [Source](https://github.com/{name})")
-    if not project_lines:
+        notes.append(f"- [**{md(project['name'])}**](https://github.com/{name}) — {md(category)}: {md(project['description'])} · {md(project['stack'])} · {last}{language}")
+    if not cards:
         return "No selected public projects are currently available."
-    details = "<details>\n<summary>Explore project notes &amp; repository activity</summary>\n\n" + "\n".join(notes) + "\n\n</details>"
-    return "\n\n".join(project_lines + [details])
+    pairs = ['<p>' + '\n'.join(cards[i:i+2]) + '</p>' for i in range(0,len(cards),2)]
+    details = "<details>\n<summary>Project descriptions &amp; repository activity</summary>\n\n" + "\n".join(notes) + "\n\n</details>"
+    return "\n\n".join(pairs + [details])
+
+def assets(config, data, root=ROOT):
+    """Build the entire output in memory first, validating XML before writing any file."""
+    outputs = {}
+    hero_art = design.art_data(root,"hero")
+    for theme in design.PALETTES:
+        outputs[f"hero-{theme}.svg"] = design.hero(theme,hero_art)
+        outputs[f"hero-mobile-{theme}.svg"] = design.hero_mobile(theme,hero_art)
+        outputs[f"toolkit-{theme}.svg"] = design.toolkit(theme)
+        outputs[f"toolkit-mobile-{theme}.svg"] = design.toolkit_mobile(theme)
+        for label, kind in (("LinkedIn","linkedin"),("Email","email"),("LeetCode","leetcode")):
+            outputs[f"{kind}-{theme}.svg"] = design.button(theme,label,kind)
+    for state in ("merged","open"):
+        for pr in data[state]:
+            name = repo_name(pr["repo"])
+            if not isinstance(pr["number"],int) or pr["number"] < 1:
+                raise ValueError("Invalid pull request number")
+            key = f"{name}#{pr['number']}"
+            stem = design.pr_stem(pr)
+            for theme in design.PALETTES:
+                outputs[f"{stem}-{theme}.svg"] = design.pr_card(theme,pr,state,date(pr["date"]),config.get("contribution_notes",{}).get(key,""))
+                outputs[f"{stem}-mobile-{theme}.svg"] = design.pr_mobile(theme,pr,state,date(pr["date"]),config.get("contribution_notes",{}).get(key,""))
+    for project in config["projects"]:
+        meta = data["projects"].get(repo_name(project["repo"]))
+        if not meta or not meta.get("available"):
+            continue
+        stem = design.project_stem(project)
+        art = design.art_data(root,project["art"])
+        for theme in design.PALETTES:
+            outputs[f"{stem}-{theme}.svg"] = design.project_card(theme,project,meta,art)
+    for content in outputs.values():
+        ElementTree.fromstring(content)
+    return outputs
+
+def obsolete_assets(directory, outputs):
+    return [path for path in directory.glob("*.svg") if re.fullmatch(r"(?:pr|project)-[0-9a-f]{16}-(?:mobile-)?(?:light|dark)\.svg",path.name) and path.name not in outputs]
+
+def sync_assets(directory, outputs, check=False):
+    if not check:
+        directory.mkdir(parents=True,exist_ok=True)
+    changed = []
+    for name,content in outputs.items():
+        path=directory/name
+        if not path.exists() or path.read_text(encoding="utf-8")!=content:
+            changed.append(path)
+            if not check:
+                atomic_write(path,content)
+    return changed
 
 def patch(original, blocks):
     updated = original
@@ -194,7 +252,7 @@ def render(config, data, original):
     return patch(original, {"OSS": oss_block(config, data), "PROJECTS": projects_block(config, data)})
 
 def atomic_write(path, content):
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=path.parent, delete=False) as temp:
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temp:
         temp.write(content)
         temporary = Path(temp.name)
     try:
@@ -213,14 +271,19 @@ def main():
     original = target.read_text(encoding="utf-8")
     data = json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else collect(config)
     updated = render(config, data, original)
+    outputs = assets(config, data)
+    directory = ROOT / ".github/assets/atelier"
+    stale = obsolete_assets(directory, outputs)
+    changed = sync_assets(directory, outputs, check=args.check)
     if args.check:
-        print("README is up to date" if updated == original else "README would change")
-        return 0 if updated == original else 1
+        identical = updated == original and not changed and not stale
+        print("Portfolio is up to date" if identical else "Portfolio would change")
+        return 0 if identical else 1
     if updated != original:
         atomic_write(target, updated)
-        print("README refreshed")
-    else:
-        print("No changes")
+    for path in stale:
+        path.unlink()
+    print("Portfolio refreshed" if updated != original or changed or stale else "No changes")
     return 0
 
 if __name__ == "__main__":

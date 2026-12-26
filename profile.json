@@ -8,7 +8,10 @@
       "category": "C++ library",
       "description": "Header-only C++20 library for exact factorials and combinatorics, including arbitrary-precision results and checked integer APIs.",
       "stack": "C++20 · CMake",
-      "notes": "Explore the single-header API, overflow-aware operations and test suite."
+      "notes": "Explore the single-header API, overflow-aware operations and test suite.",
+      "art": "combinatix",
+      "short": "Checked factorials, permutations and exact arithmetic.",
+      "card_stack": "C++20 · CMake"
     },
     {
       "repo": "Anuz-bit/Clause-Sense",
@@ -16,7 +19,10 @@
       "category": "AI systems",
       "description": "Layout-aware contract analysis system combining document structure, vector retrieval and graph-based reasoning.",
       "stack": "Python · FastAPI · Qdrant · Neo4j · React",
-      "notes": "Explore structured document parsing, graph/vector persistence and clause analysis."
+      "notes": "Explore structured document parsing, graph/vector persistence and clause analysis.",
+      "art": "clausesense",
+      "short": "Structure-aware legal document and graph retrieval.",
+      "card_stack": "Python · Qdrant · Neo4j"
     },
     {
       "repo": "Anuz-bit/CREDIX",
@@ -24,7 +30,10 @@
       "category": "Applied ML",
       "description": "Pre-delinquency credit-risk prototype using ensemble models and explainability to support early intervention.",
       "stack": "Python · XGBoost · LightGBM · MLflow",
-      "notes": "Includes a risk-scoring workflow and dashboard; the repository documents the hackathon prototype."
+      "notes": "Includes a risk-scoring workflow and dashboard; the repository documents the hackathon prototype.",
+      "art": "credix",
+      "short": "Explainable early credit-risk prediction prototype.",
+      "card_stack": "Python · XGBoost · MLflow"
     },
     {
       "repo": "Anuz-bit/Invoice_IQ",
@@ -32,7 +41,10 @@
       "category": "Backend automation",
       "description": "LLM-powered invoice extraction pipeline with structured validation, duplicate detection and API integration.",
       "stack": "Python · FastAPI · Pydantic · SQLite",
-      "notes": "Explore parsing, validation, duplicate handling, storage and API integration."
+      "notes": "Explore parsing, validation, duplicate handling, storage and API integration.",
+      "art": "invoiceiq",
+      "short": "Invoice extraction, validation and API pipeline.",
+      "card_stack": "Python · FastAPI · Pydantic"
     }
   ],
   "contribution_notes": {

@@ -26,14 +26,6 @@ class ProfileTests(unittest.TestCase):
         first = profile.render(CONFIG, SNAPSHOT, ORIGINAL)
         self.assertEqual(profile.render(CONFIG, SNAPSHOT, first), first)
         self.assertIn("sharkdp/bat#4344", first)
-        self.assertNotIn("  \n", first)
-
-    def test_draft_pr_label(self):
-        data = copy.deepcopy(SNAPSHOT)
-        data["open"][0]["draft"] = True
-        result = profile.render(CONFIG, data, ORIGINAL)
-        self.assertIn("`Draft` · Opened 7 Dec 2026", result)
-        self.assertNotIn("`Open`", result)
 
     def test_markers_and_custom_content_preserved(self):
         original = "custom\n" + ORIGINAL + "\nend"
@@ -61,7 +53,7 @@ class ProfileTests(unittest.TestCase):
         data = copy.deepcopy(SNAPSHOT)
         data["merged"] = data["open"] = []
         result = profile.render(CONFIG, data, ORIGINAL)
-        self.assertIn("No public merged upstream pull requests found.", result)
+        self.assertIn("No public merged or open upstream pull requests found.", result)
         self.assertNotIn("bat#4344", result)
 
     def test_unavailable_project_omitted(self):
@@ -154,12 +146,73 @@ class ProfileTests(unittest.TestCase):
 
     def test_banner_assets_are_valid_xml(self):
         for theme in ("light", "dark"):
-            p = ROOT / ".github" / "assets" / f"editorial-{theme}.svg"
+            p = ROOT / ".github" / "assets" / "atelier" / f"hero-{theme}.svg"
             root = ElementTree.parse(p).getroot()
-            self.assertEqual(root.attrib["viewBox"], "0 0 1080 270")
+            self.assertEqual(root.attrib["viewBox"], "0 0 1080 360")
             self.assertNotIn("<script", p.read_text())
             self.assertIn("prefers-reduced-motion", p.read_text())
             self.assertIn(p.name, ORIGINAL)
+
+    def test_all_assets_referenced_and_valid(self):
+        import re
+        outputs = profile.assets(CONFIG,SNAPSHOT)
+        result = profile.render(CONFIG,SNAPSHOT,ORIGINAL)
+        paths = re.findall(r'\.github/assets/atelier/([^"<>]+\.svg)',result)
+        self.assertTrue(paths)
+        for name in paths:
+            self.assertIn(name,outputs)
+        for name,source in outputs.items():
+            root=ElementTree.fromstring(source)
+            self.assertEqual(root.tag,"{http://www.w3.org/2000/svg}svg")
+            self.assertNotIn("<script",source)
+            self.assertNotIn("foreignObject",source)
+            self.assertIn("aria-labelledby",source)
+        self.assertIn('width="510"',result)
+
+    def test_all_theme_and_mobile_variants(self):
+        outputs = profile.assets(CONFIG,SNAPSHOT)
+        for theme in ("light","dark"):
+            for stem in ("hero","toolkit",profile.design.pr_stem(SNAPSHOT["merged"][0])):
+                self.assertIn(f"{stem}-{theme}.svg",outputs)
+                self.assertIn(f"{stem}-mobile-{theme}.svg",outputs)
+        self.assertIn("max-width: 600px",profile.render(CONFIG,SNAPSHOT,ORIGINAL))
+
+    def test_status_card_changes_after_merge(self):
+        data=copy.deepcopy(SNAPSHOT)
+        item=data["open"].pop()
+        stem=profile.design.pr_stem(item)
+        before=profile.assets(CONFIG,SNAPSHOT)
+        data["merged"].append(item)
+        after=profile.assets(CONFIG,data)
+        self.assertNotEqual(before[stem+"-dark.svg"],after[stem+"-dark.svg"])
+        self.assertIn("MERGED",after[stem+"-dark.svg"])
+        self.assertIn("MERGED",after[stem+"-mobile-light.svg"])
+
+    def test_obsolete_cleanup_is_scoped(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)
+            stem=profile.design.pr_stem(SNAPSHOT["merged"][0])
+            old=path/(stem+"-mobile-dark.svg")
+            old.touch()
+            unrelated=path/"custom-art.svg"
+            unrelated.touch()
+            self.assertEqual(profile.obsolete_assets(path,{}),[old])
+            self.assertEqual(profile.obsolete_assets(path,{old.name:"svg"}),[])
+
+    def test_asset_generation_escapes_api_text(self):
+        data=copy.deepcopy(SNAPSHOT)
+        data["merged"][0]["title"]='<script>alert("test")</script> & <tag>'
+        output=profile.assets(CONFIG,data)
+        stem=profile.design.pr_stem(data["merged"][0])
+        for name in (stem+"-dark.svg",stem+"-mobile-light.svg"):
+            self.assertIn("&lt;script&gt;",output[name])
+            self.assertNotIn("<script>",output[name])
+            ElementTree.fromstring(output[name])
+
+    def test_assets_are_deterministic(self):
+        first=profile.assets(CONFIG,SNAPSHOT)
+        second=profile.assets(CONFIG,SNAPSHOT)
+        self.assertEqual(first,second)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,88 +1,57 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/editorial-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/editorial-light.svg">
-  <img alt="Anuj Wankhede — Software engineer, open source, C++, Python and AI systems. Open to remote engineering opportunities." src=".github/assets/editorial-light.svg" width="100%">
-</picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/atelier/hero-mobile-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/atelier/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/hero-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/hero-light.svg"><img width="100%" alt="Anuj Wankhede — Software engineering, open source, C++, Python, AI systems. Open to remote opportunities." src=".github/assets/atelier/hero-light.svg"></picture>
 
-I build reliable software, contribute to open source, and work on retrieval and AI-assisted systems. I enjoy understanding how tools work, fixing edge cases, and writing regression tests.
-
-[LinkedIn](https://linkedin.com/in/anuj-wankhede) · [Email](mailto:anujwankhede1312@gmail.com) · [LeetCode](https://leetcode.com/u/Anuj1305)
-
-[Open source](#open-source) · [Selected projects](#selected-projects) · [Skills](#skills)
+<a href="https://linkedin.com/in/anuj-wankhede"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/linkedin-dark.svg"><img alt="LinkedIn" width="145" src=".github/assets/atelier/linkedin-light.svg"></picture></a>
+<a href="mailto:anujwankhede1312@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/email-dark.svg"><img alt="Email" width="145" src=".github/assets/atelier/email-light.svg"></picture></a>
+<a href="https://leetcode.com/u/Anuj1305"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/leetcode-dark.svg"><img alt="LeetCode" width="145" src=".github/assets/atelier/leetcode-light.svg"></picture></a>
 
 ## Open source
 
-Contributions to repositories outside my own account.
-
 <!-- OSS:START -->
-**Merged upstream**
+<a href="https://github.com/sharkdp/bat/pull/4344"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-4261caeabe075ef3-mobile-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/atelier/pr-4261caeabe075ef3-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-4261caeabe075ef3-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/pr-4261caeabe075ef3-light.svg"><img alt="sharkdp/bat#4344 — Highlight YAML fenced code blocks in Markdown — Merged, 26 Dec 2026" src=".github/assets/atelier/pr-4261caeabe075ef3-light.svg" width="100%"></picture></a>
 
-- [**sharkdp/bat#4344**](https://github.com/sharkdp/bat/pull/4344) — Highlight YAML fenced code blocks in Markdown\
-  `Merged` · 26 Dec 2026 · Added YAML/YML fenced-code highlighting and regression fixtures.
-
-**Open pull requests**
-
-- [**harshacreate/AuthMatrix-Veritas#5**](https://github.com/harshacreate/AuthMatrix-Veritas/pull/5) — docs: link evaluation guide and CLI report from docs index\
-  `Open` · Opened 7 Dec 2026 · Improved documentation navigation for evaluation and CLI reports.
-<!-- OSS:END -->
-
-[All authored public PRs](https://github.com/search?q=is%3Apr+author%3AAnuz-bit+is%3Apublic+-user%3AAnuz-bit&type=pullrequests)
-
-## Selected projects
-
-<!-- PROJECTS:START -->
-### [**Combinatix**](https://github.com/Anuz-bit/Combinatix)
-
-<sub>C++ library</sub>
-
-Header-only C++20 library for exact factorials and combinatorics, including arbitrary-precision results and checked integer APIs.
-
-`C++20 · CMake`
-
-### [**ClauseSense**](https://github.com/Anuz-bit/Clause-Sense)
-
-<sub>AI systems</sub>
-
-Layout-aware contract analysis system combining document structure, vector retrieval and graph-based reasoning.
-
-`Python · FastAPI · Qdrant · Neo4j · React`
-
-### [**CREDIX**](https://github.com/Anuz-bit/CREDIX)
-
-<sub>Applied ML</sub>
-
-Pre-delinquency credit-risk prototype using ensemble models and explainability to support early intervention.
-
-`Python · XGBoost · LightGBM · MLflow`
-
-### [**InvoiceIQ**](https://github.com/Anuz-bit/Invoice_IQ)
-
-<sub>Backend automation</sub>
-
-LLM-powered invoice extraction pipeline with structured validation, duplicate detection and API integration.
-
-`Python · FastAPI · Pydantic · SQLite`
+<a href="https://github.com/harshacreate/AuthMatrix-Veritas/pull/5"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-78e2b8a09aaedae3-mobile-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/atelier/pr-78e2b8a09aaedae3-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-78e2b8a09aaedae3-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/pr-78e2b8a09aaedae3-light.svg"><img alt="harshacreate/AuthMatrix-Veritas#5 — docs: link evaluation guide and CLI report from docs index — Open, 7 Dec 2026" src=".github/assets/atelier/pr-78e2b8a09aaedae3-light.svg" width="100%"></picture></a>
 
 <details>
-<summary>Explore project notes &amp; repository activity</summary>
+<summary>Contribution details (text)</summary>
 
-- **Combinatix:** Explore the single-header API, overflow-aware operations and test suite.\
-  Last push: 27 Jul 2026 · Primary language: C++ · [Source](https://github.com/Anuz-bit/Combinatix)
-- **ClauseSense:** Explore structured document parsing, graph/vector persistence and clause analysis.\
-  Last push: 31 Oct 2026 · Primary language: Python · [Source](https://github.com/Anuz-bit/Clause-Sense)
-- **CREDIX:** Includes a risk-scoring workflow and dashboard; the repository documents the hackathon prototype.\
-  Last push: 25 Feb 2026 · Primary language: Python · [Source](https://github.com/Anuz-bit/CREDIX)
-- **InvoiceIQ:** Explore parsing, validation, duplicate handling, storage and API integration.\
-  Last push: 22 Apr 2026 · [Source](https://github.com/Anuz-bit/Invoice_IQ)
+- [**sharkdp/bat#4344**](https://github.com/sharkdp/bat/pull/4344) — Highlight YAML fenced code blocks in Markdown · `Merged` · 26 Dec 2026 · Added YAML/YML fenced-code highlighting and regression fixtures.
+- [**harshacreate/AuthMatrix-Veritas#5**](https://github.com/harshacreate/AuthMatrix-Veritas/pull/5) — docs: link evaluation guide and CLI report from docs index · `Open` · Opened 7 Dec 2026 · Improved documentation navigation for evaluation and CLI reports.
+
+</details>
+<!-- OSS:END -->
+
+[Browse all public pull requests](https://github.com/search?q=is%3Apr+author%3AAnuz-bit+is%3Apublic+-user%3AAnuz-bit&type=pullrequests)
+
+## Selected work
+
+<!-- PROJECTS:START -->
+<p><a href="https://github.com/Anuz-bit/Combinatix"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/project-c43e6fee61d1795c-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/project-c43e6fee61d1795c-light.svg"><img alt="Combinatix — C++ library: Header-only C++20 library for exact factorials and combinatorics, including arbitrary-precision results and checked integer APIs. · C++20 · CMake" src=".github/assets/atelier/project-c43e6fee61d1795c-light.svg" width="510"></picture></a>
+<a href="https://github.com/Anuz-bit/Clause-Sense"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/project-0624fe0907b04ee7-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/project-0624fe0907b04ee7-light.svg"><img alt="ClauseSense — AI systems: Layout-aware contract analysis system combining document structure, vector retrieval and graph-based reasoning. · Python · FastAPI · Qdrant · Neo4j · React" src=".github/assets/atelier/project-0624fe0907b04ee7-light.svg" width="510"></picture></a></p>
+
+<p><a href="https://github.com/Anuz-bit/CREDIX"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/project-515c272ab454def1-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/project-515c272ab454def1-light.svg"><img alt="CREDIX — Applied ML: Pre-delinquency credit-risk prototype using ensemble models and explainability to support early intervention. · Python · XGBoost · LightGBM · MLflow" src=".github/assets/atelier/project-515c272ab454def1-light.svg" width="510"></picture></a>
+<a href="https://github.com/Anuz-bit/Invoice_IQ"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/project-07be6e4d91803025-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/project-07be6e4d91803025-light.svg"><img alt="InvoiceIQ — Backend automation: LLM-powered invoice extraction pipeline with structured validation, duplicate detection and API integration. · Python · FastAPI · Pydantic · SQLite" src=".github/assets/atelier/project-07be6e4d91803025-light.svg" width="510"></picture></a></p>
+
+<details>
+<summary>Project descriptions &amp; repository activity</summary>
+
+- [**Combinatix**](https://github.com/Anuz-bit/Combinatix) — C++ library: Header-only C++20 library for exact factorials and combinatorics, including arbitrary-precision results and checked integer APIs. · C++20 · CMake · Last push: 27 Jul 2026 · Primary language: C++
+- [**ClauseSense**](https://github.com/Anuz-bit/Clause-Sense) — AI systems: Layout-aware contract analysis system combining document structure, vector retrieval and graph-based reasoning. · Python · FastAPI · Qdrant · Neo4j · React · Last push: 31 Oct 2026 · Primary language: Python
+- [**CREDIX**](https://github.com/Anuz-bit/CREDIX) — Applied ML: Pre-delinquency credit-risk prototype using ensemble models and explainability to support early intervention. · Python · XGBoost · LightGBM · MLflow · Last push: 25 Feb 2026 · Primary language: Python
+- [**InvoiceIQ**](https://github.com/Anuz-bit/Invoice_IQ) — Backend automation: LLM-powered invoice extraction pipeline with structured validation, duplicate detection and API integration. · Python · FastAPI · Pydantic · SQLite · Last push: 22 Apr 2026
 
 </details>
 <!-- PROJECTS:END -->
 
-## Skills
+## Engineering toolkit
 
-| Area | Tools and concepts |
-| :--- | :--- |
-| **Software engineering** | C++, Python, Java, SQL, data structures, OOP, Git |
-| **AI systems** | RAG, MCP, LangChain, LangGraph, semantic and graph retrieval |
-| **Backend & data** | FastAPI, Qdrant, Neo4j, Firebase, Pydantic |
-| **Testing & tooling** | Regression tests, CMake, GitHub Actions |
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/assets/atelier/toolkit-mobile-dark.svg"><source media="(max-width: 600px)" srcset=".github/assets/atelier/toolkit-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/toolkit-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/toolkit-light.svg"><img width="100%" alt="Skills: C++, Python, Java, DSA, OOP, Git, RAG, MCP, LangChain, LangGraph, graph retrieval, FastAPI, Qdrant, Neo4j, Firebase, Pydantic, SQL, regression testing, CMake and GitHub Actions." src=".github/assets/atelier/toolkit-light.svg"></picture>
+
+<details>
+<summary>Text version of engineering skills</summary>
+
+- **Software engineering:** C++, Python, Java, SQL, data structures, OOP, Git.
+- **AI systems:** RAG, MCP, LangChain, LangGraph, semantic and graph retrieval.
+- **Backend and data:** FastAPI, Qdrant, Neo4j, Firebase, Pydantic.
+- **Engineering practice:** regression testing, CMake, GitHub Actions.
+
+</details>
