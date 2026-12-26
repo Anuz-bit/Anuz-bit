@@ -179,7 +179,7 @@ def projects_block(config, data):
         if meta.get("archived"):
             category += " · Archived"
         alt = f"{project['name']} — {category}: {project['description']} · {project['stack']}"
-        cards.append(design.paired(design.project_stem(project), alt, width="510", url=f"https://github.com/{name}"))
+        cards.append(design.paired(design.project_stem(project), alt, width="415", url=f"https://github.com/{name}"))
         last = "Last push: " + date(meta["pushed_at"]) if meta.get("pushed_at") else "Last push not available"
         language = " · Primary language: " + md(meta["language"]) if meta.get("language") else ""
         notes.append(f"- [**{md(project['name'])}**](https://github.com/{name}) — {md(category)}: {md(project['description'])} · {md(project['stack'])} · {last}{language}")

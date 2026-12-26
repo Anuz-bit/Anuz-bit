@@ -225,6 +225,6 @@ def project_stem(project):
 def paired(stem,alt,width="100%",url=None,mobile=False):
     # Each picture is individually linked at the README layer, not inside an SVG.
     path=".github/assets/atelier/"+stem
-    mobile_sources = f'<source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="{path}-mobile-dark.svg"><source media="(max-width: 600px)" srcset="{path}-mobile-light.svg">' if mobile else ""
+    mobile_sources = f'<source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset="{path}-mobile-dark.svg"><source media="(max-width: 820px)" srcset="{path}-mobile-light.svg">' if mobile else ""
     content = f'<picture>{mobile_sources}<source media="(prefers-color-scheme: dark)" srcset="{path}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="{path}-light.svg"><img alt="{esc(alt)}" src="{path}-light.svg" width="{width}"></picture>'
     return f'<a href="{esc(url)}">{content}</a>' if url else content

@@ -167,7 +167,7 @@ class ProfileTests(unittest.TestCase):
             self.assertNotIn("<script",source)
             self.assertNotIn("foreignObject",source)
             self.assertIn("aria-labelledby",source)
-        self.assertIn('width="510"',result)
+        self.assertIn('width="415"',result)
 
     def test_all_theme_and_mobile_variants(self):
         outputs = profile.assets(CONFIG,SNAPSHOT)
@@ -175,7 +175,7 @@ class ProfileTests(unittest.TestCase):
             for stem in ("hero","toolkit",profile.design.pr_stem(SNAPSHOT["merged"][0])):
                 self.assertIn(f"{stem}-{theme}.svg",outputs)
                 self.assertIn(f"{stem}-mobile-{theme}.svg",outputs)
-        self.assertIn("max-width: 600px",profile.render(CONFIG,SNAPSHOT,ORIGINAL))
+        self.assertIn("max-width: 820px",profile.render(CONFIG,SNAPSHOT,ORIGINAL))
 
     def test_status_card_changes_after_merge(self):
         data=copy.deepcopy(SNAPSHOT)
