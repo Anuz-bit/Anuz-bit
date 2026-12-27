@@ -9,12 +9,15 @@
 <!-- OSS:START -->
 <a href="https://github.com/sharkdp/bat/pull/4344"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-4261caeabe075ef3-mobile-dark.svg"><source media="(max-width: 820px)" srcset=".github/assets/atelier/pr-4261caeabe075ef3-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-4261caeabe075ef3-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/pr-4261caeabe075ef3-light.svg"><img alt="sharkdp/bat#4344 — Highlight YAML fenced code blocks in Markdown — Merged, 26 Dec 2026" src=".github/assets/atelier/pr-4261caeabe075ef3-light.svg" width="100%"></picture></a>
 
+<a href="https://github.com/stablyai/orca/pull/86204"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-8a7a55e0e4f0592e-mobile-dark.svg"><source media="(max-width: 820px)" srcset=".github/assets/atelier/pr-8a7a55e0e4f0592e-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-8a7a55e0e4f0592e-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/pr-8a7a55e0e4f0592e-light.svg"><img alt="stablyai/orca#86204 — fix(editor): preserve content ownership in nested ordered lists — Open, 27 Dec 2026" src=".github/assets/atelier/pr-8a7a55e0e4f0592e-light.svg" width="100%"></picture></a>
+
 <a href="https://github.com/harshacreate/AuthMatrix-Veritas/pull/5"><picture><source media="(max-width: 820px) and (prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-78e2b8a09aaedae3-mobile-dark.svg"><source media="(max-width: 820px)" srcset=".github/assets/atelier/pr-78e2b8a09aaedae3-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset=".github/assets/atelier/pr-78e2b8a09aaedae3-dark.svg"><source media="(prefers-color-scheme: light)" srcset=".github/assets/atelier/pr-78e2b8a09aaedae3-light.svg"><img alt="harshacreate/AuthMatrix-Veritas#5 — docs: link evaluation guide and CLI report from docs index — Open, 7 Dec 2026" src=".github/assets/atelier/pr-78e2b8a09aaedae3-light.svg" width="100%"></picture></a>
 
 <details>
 <summary>Contribution details (text)</summary>
 
 - [**sharkdp/bat#4344**](https://github.com/sharkdp/bat/pull/4344) — Highlight YAML fenced code blocks in Markdown · `Merged` · 26 Dec 2026 · Added YAML/YML fenced-code highlighting and regression fixtures.
+- [**stablyai/orca#86204**](https://github.com/stablyai/orca/pull/86204) — fix\(editor\): preserve content ownership in nested ordered lists · `Open` · Opened 27 Dec 2026
 - [**harshacreate/AuthMatrix-Veritas#5**](https://github.com/harshacreate/AuthMatrix-Veritas/pull/5) — docs: link evaluation guide and CLI report from docs index · `Open` · Opened 7 Dec 2026 · Improved documentation navigation for evaluation and CLI reports.
 
 </details>
