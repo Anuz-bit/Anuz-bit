@@ -1,0 +1,44 @@
+name: Living README
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: '41 21 * * *' # 03:11 in Pune
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: living-readme
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'readme:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Repair everything and refresh pull requests
+        if: github.event_name != 'issues'
+        run: python3 tools/play.py nightly
+      - name: Apply what visitors pressed
+        run: python3 tools/play.py play
+      - name: Publish
+        run: |
+          git add -A README.md state.json programs.json .github/assets/turbo
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore(readme): update live state'
+            git push
+          fi
+      - name: Answer visitors
+        run: python3 tools/play.py reply

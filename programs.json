@@ -1,0 +1,5 @@
+[
+ {"by": "Anuz-bit", "code": "for (int i = 0; i < 360; i += 10) {\n  setcolor(i / 10 % 6 + 9);\n  circle(320 + 110 * cos(i * PI / 180),\n         240 + 110 * sin(i * PI / 180), 110);\n}"},
+ {"by": "Anuz-bit", "code": "for (int i = 0; i <= 48; i++) {\n  setcolor(LIGHTCYAN);\n  line(80 + i * 10, 40, 560, 40 + i * 8);\n  setcolor(YELLOW);\n  line(80, 40 + i * 8, 80 + i * 10, 440);\n}"},
+ {"by": "Anuz-bit", "code": "// a sunflower, one seed at a time\nfor (int i = 1; i < 420; i++) {\n  float a = i * 2.39996, r = 10.5 * sqrt(i);\n  setfillstyle(SOLID_FILL, i < 150 ? BROWN : YELLOW);\n  fillellipse(320 + r * cos(a), 240 + r * sin(a),\n              2 + i / 80, 2 + i / 80);\n}"}
+]

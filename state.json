@@ -1,0 +1,26 @@
+{
+  "bugs": {
+    "list": {
+      "broken": false,
+      "by": null,
+      "on": null
+    },
+    "yaml": {
+      "broken": false,
+      "by": null,
+      "on": null
+    },
+    "cursor": {
+      "broken": false,
+      "by": null,
+      "on": null
+    }
+  },
+  "breaks": 0,
+  "repairs": 0,
+  "prs": {
+    "list": "merged",
+    "yaml": "merged",
+    "cursor": "draft"
+  }
+}
