@@ -67,7 +67,7 @@ bat left YAML blocks inside Markdown uncoloured. Now they are highlighted, wheth
 
 <p><img src=".github/assets/turbo/nvim-fixed.svg" width="100%" alt="A line wraps, the window scrolls one row and the cursor stays visible."></p>
 
-In Neovim, when the bottom line wrapped, the cursor could end up below the window where you can't see it. My patch checks the scroll position again before drawing, with regression tests in Lua. [neovim/neovim #43503](https://github.com/neovim/neovim/pull/43503) · **draft**
+In Neovim, when the bottom line wrapped, the cursor could end up below the window where you can't see it. My patch checks the scroll position again before drawing, with regression tests in Lua. [neovim/neovim #43503](https://github.com/neovim/neovim/pull/43503) · **closed**
 
 <a href="https://github.com/Anuz-bit/Anuz-bit/issues/new?title=readme%3A+break+cursor&body=Press+the+green+button+to+submit+this.+The+README+will+change+in+about+a+minute."><img src=".github/assets/turbo/btn-break.svg" alt="Break it" height="39"></a>
 <!-- BUGS:END -->
